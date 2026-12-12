@@ -14,7 +14,7 @@ Design one palette, check that it is easy to read, and export it to **Windows Te
 
 <img src="screenshots/demo.gif" alt="OnePalette demo: the page recolors itself while switching between Tokyo Night, Dracula, Catppuccin, Nord, Gruvbox, Rose Pine, Kanagawa and GitHub Light" width="900">
 
-[Features](#features) · [Quick start](#quick-start) · [Supported tools](#supported-tools) · [Screenshots](#screenshots) · [How to install a theme](#how-to-install-your-theme) · [FAQ](#faq)
+[**Open the live tool**](https://rahuldev-n.github.io/one-palette/) · [Features](#features) · [Quick start](#quick-start) · [Supported tools](#supported-tools) · [Screenshots](#screenshots) · [How to install a theme](#how-to-install-your-theme) · [FAQ](#faq)
 
 </div>
 
@@ -43,7 +43,9 @@ Setting up a nice-looking dev environment usually means hunting for the same the
 
 ## Quick start
 
-No build step and no dependencies.
+**Fastest way:** open **https://rahuldev-n.github.io/one-palette/** and start. Nothing to install.
+
+**Run it yourself:** no build step and no dependencies.
 
 ```bash
 git clone https://github.com/rahuldev-N/one-palette.git
@@ -134,7 +136,7 @@ Yes. Use a light preset (GitHub Light, Solarized Light) or choose **Light** unde
 They are WCAG contrast ratios against your background. Text needs 4.5 or more to pass AA; comments are allowed 3 or more because they are meant to be quieter.
 
 **Why does "Download file" not work?**
-Some embedded viewers block downloads. Open `index.html` directly in your browser, or use **Copy**.
+It works on the live site and when you open `index.html` yourself. Some embedded viewers block downloads; use **Copy** there.
 
 ## Project structure
 
