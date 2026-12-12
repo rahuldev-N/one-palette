@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePalette – One color theme for every terminal and code editor</title>
+<meta name="claude:search" content="OnePalette is a free color theme generator for developers. Pick a famous preset like Tokyo Night, Dracula or Nord, or build a theme from one color, check readability with a WCAG contrast meter, and export the same palette to Windows Terminal, VS Code, Bash, Zsh, Alacritty, Kitty, WezTerm, Ghostty, Xresources and CSS. The whole page recolors itself to the theme you are editing, around a large live terminal and editor window.">
+<meta name="description" content="Free terminal and code editor theme generator. Design one color palette and export it to Windows Terminal, VS Code, Bash, Zsh, Alacritty, Kitty, WezTerm, Ghostty, Xresources and CSS, with a built-in WCAG contrast checker.">
+<meta name="keywords" content="terminal theme generator, vscode theme generator, windows terminal color scheme, alacritty theme, kitty theme, wezterm colors, ghostty theme, bash prompt colors, zsh prompt, color palette, dotfiles, WCAG contrast checker">
+<meta property="og:title" content="OnePalette – One theme for every terminal and editor">
+<meta property="og:description" content="Design one palette, check its contrast, export it to 10 terminals and editors.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a1b26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1b26'/%3E%3Crect x='6' y='8' width='5' height='16' fill='%237aa2f7'/%3E%3Crect x='13.5' y='8' width='5' height='16' fill='%23bb9af7'/%3E%3Crect x='21' y='8' width='5' height='16' fill='%239ece6a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OnePalette","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0"},"description":"Design one color palette and export it to Windows Terminal, VS Code, Bash, Zsh, Alacritty, Kitty, WezTerm, Ghostty, Xresources and CSS, with a WCAG contrast checker."}</script>
+<style>
+:root{--bg:#1a1b26;--panel:#16161e;--fg:#c0caf5;--sub:#8a93b8;--ac:#7aa2f7;--on:#111;--line:#2a2c3d;--raise:#20212e;--mono:'JetBrains Mono',Consolas,monospace;--disp:'Martian Mono',ui-monospace,monospace;--body:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);transition:background-color .35s ease,color .35s ease}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.k{font:500 13px/1.4 var(--body);color:var(--sub);margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.mark{display:flex;align-items:center;gap:10px;font:600 15px var(--disp);letter-spacing:-.2px}
+.bars{display:flex;gap:3px}
+.bars i{width:6px;height:20px;display:block;transition:background-color .35s ease}
+.free{font-size:14px;color:var(--sub)}
+@media (max-width:600px){.free{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end;padding:26px 0 36px}
+.hero h1{font:600 clamp(32px,4.6vw,54px)/1.08 var(--disp);letter-spacing:-1.6px;margin:0;max-width:14ch}
+.hero p{margin:0;color:var(--sub);font-size:17px;max-width:46ch}
+.hero .cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:transparent;padding:9px 16px;border-radius:6px;color:var(--fg);text-decoration:none;display:inline-block}
+.btn:hover{background:var(--raise)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<div class="top">
+<div class="mark"><span class="bars" id="bars"><i></i><i></i><i></i><i></i></span>OnePalette</div>
+<span class="free">Free, open source, works offline</span>
+</div>
+<div class="hero">
+<h1>One palette for every terminal you open.</h1>
+<div>
+<p>Pick a theme or build one from a single color. This page repaints itself as you edit, checks that every color is readable, and writes the config for ten tools at once.</p>
+<div class="cta"><button class="btn pri" id="rnd">Make a random theme</button><a class="btn" href="#export">Jump to export</a></div>
+</div>
+</div>
+</header>
+
+<section class="wrap" aria-label="Preset themes">
+<style>
+.rail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.sw{flex:0 0 150px;scroll-snap-align:start;border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px;text-align:left}
+.sw .chip{display:block;height:46px;border-radius:4px;padding:7px 8px;font:500 11px/1.35 var(--mono)}
+.sw .nm{display:block;font-size:13px;padding:6px 2px 1px}
+.sw[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+</style>
+<p class="k">Start from a well-known theme</p>
+<div class="rail" id="gal"></div>
+</section>
+
+<main class="wrap">
+<style>
+.work{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:40px;align-items:start;padding:28px 0 20px;border-top:1px solid var(--line)}
+.ctl{display:flex;flex-direction:column;gap:34px}
+.stage{position:sticky;top:16px}
+@media (max-width:960px){.work{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}}
+h2{font:600 15px/1.3 var(--disp);letter-spacing:-.3px;margin:0 0 6px}
+.note{color:var(--sub);font-size:14px;margin:0 0 14px}
+</style>
+<div class="work">
+<div class="ctl">
+
+<section aria-labelledby="h-gen">
+<style>
+.gen{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seed{width:48px;height:40px;border:1px solid var(--line);border-radius:6px;padding:3px;background:transparent;cursor:pointer}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mode button{border:0;background:transparent;padding:8px 12px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--raise);box-shadow:inset 0 -2px 0 var(--ac)}
+</style>
+<h2 id="h-gen">Build from one color</h2>
+<p class="note">Your brand or favorite color becomes the accent. Everything else is balanced around it.</p>
+<div class="gen">
+<input type="color" class="seed" id="seed" value="#e0702e" aria-label="Seed color">
+<span class="mode" role="group" aria-label="Background"><button id="mDark" aria-pressed="true">Dark</button><button id="mLight" aria-pressed="false">Light</button></span>
+<button class="btn" id="gobtn">Build theme</button>
+</div>
+</section>
+
+<section aria-labelledby="h-ed">
+<style>
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.ci{display:flex;align-items:center;gap:8px;min-width:0}
+.ci input[type=color]{width:28px;height:28px;border:1px solid var(--line);border-radius:5px;padding:1px;background:transparent;cursor:pointer;flex:none}
+.ci .lb{font-size:13px;color:var(--sub);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci .hx{width:70px;border:1px solid transparent;background:transparent;border-radius:4px;padding:3px 5px;font:12px var(--mono)}
+.ci .hx:hover,.ci .hx:focus{border-color:var(--line);background:var(--raise)}
+.ci .hx.bad{border-color:#e5484d}
+.err{color:#e5484d;font-size:12px;min-height:16px;margin:4px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--sub)}
+.row select,.row input{border:1px solid var(--line);background:var(--raise);border-radius:6px;padding:6px 8px;color:var(--fg)}
+@media (max-width:420px){.ed{grid-template-columns:1fr}}
+</style>
+<h2 id="h-ed">Every color, editable</h2>
+<p class="note">Use the picker or type a hex code.</p>
+<div class="ed" id="ed"></div>
+<p class="err" id="hexerr" role="alert"></p>
+<div class="row">
+<label>Font <select id="font"><option>JetBrains Mono</option><option>Fira Code</option><option>Cascadia Code</option><option>Consolas</option><option>Menlo</option></select></label>
+<label>Name <input id="tname" style="width:150px" aria-label="Theme name"></label>
+</div>
+</section>
+
+<section aria-labelledby="h-con">
+<style>
+.cs{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.cs b{font:600 28px var(--disp);letter-spacing:-1px}
+.cr{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.tr{position:relative;height:8px;background:var(--raise);border-radius:4px}
+.tr .fl{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tr .mk{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--sub)}
+.cr .v{text-align:right;font:12px var(--mono)}
+.cr .w{color:#e5484d}
+</style>
+<h2 id="h-con">Readability</h2>
+<p class="note">Contrast against your background. Past the line means easy to read (WCAG AA).</p>
+<div class="cs"><b id="scr"></b><span id="scrt" style="color:var(--sub);font-size:14px"></span></div>
+<div id="ctb"></div>
+<button class="btn" id="fix" style="margin-top:12px">Fix hard-to-read colors</button>
+</section>
+
+</div>
+
+<div class="stage" aria-label="Live preview">
+<style>
+.win{border-radius:10px;overflow:hidden;border:1px solid var(--line);font-family:var(--fmono);font-size:13.5px;line-height:1.65;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.wbar{display:flex;align-items:center;gap:8px;padding:9px 12px;font:12px var(--body)}
+.lights{display:flex;gap:6px;margin-right:6px}.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.wt{padding:4px 12px;border-radius:5px 5px 0 0}
+.term{padding:14px 18px;white-space:pre;overflow:hidden}
+.split{display:flex;min-height:190px;border-top:1px solid}
+.side{width:150px;padding:10px 12px;font:12.5px/1.8 var(--body)}
+.edt{flex:1;min-width:0;white-space:pre;overflow:hidden}
+.tabs2{display:flex;font:12.5px var(--body)}.tabs2 span{padding:7px 14px}
+.ln{display:inline-block;width:30px;text-align:right;margin-right:14px}
+.sbar{display:flex;justify-content:space-between;padding:3px 12px;font:12px var(--body)}
+.cur{display:inline-block;width:.55em;height:1.15em;vertical-align:text-bottom}
+.ansi{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:14px}
+.ansi span{height:22px;border-radius:3px}
+.ansil{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px}
+@media (max-width:560px){.side{display:none}.term,.edt{font-size:12px}}
+</style>
+<div class="win" id="win"></div>
+<div class="ansi" id="pvA"></div>
+<div class="ansil"><span>16 terminal colors, normal row then bright row</span><span id="tn"></span></div>
+</div>
+</div>
+</main>
+
+<section class="wrap" id="export" aria-labelledby="h-ex">
+<style>
+.exw{border-top:1px solid var(--line);padding:36px 0 30px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
+.tl{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.tl button{width:100%;text-align:left;border:0;background:transparent;padding:8px 12px;border-radius:6px;font-size:15px;color:var(--sub)}
+.tl button:hover{color:var(--fg)}
+.tl button[aria-selected=true]{background:var(--raise);color:var(--fg);box-shadow:inset 2px 0 0 var(--ac)}
+.code{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ch span{font-size:14px;color:var(--sub)}
+#out{display:block;width:100%;height:320px;border:0;background:transparent;color:var(--fg);font:13px/1.6 var(--mono);padding:14px 16px;resize:vertical}
+.ch .b{display:flex;gap:8px}
+@media (max-width:760px){.exw{grid-template-columns:minmax(0,1fr)}.tl{flex-direction:row;flex-wrap:wrap}.tl button{width:auto}}
+</style>
+<div class="exw">
+<div>
+<h2 id="h-ex">Export</h2>
+<p class="note">Ten tools, one palette.</p>
+<div class="tl" role="tablist" id="tabs"></div>
+</div>
+<div class="code">
+<div class="ch"><span id="where"></span><div class="b"><button class="btn" id="dl">Download file</button><button class="btn pri" id="cp">Copy</button></div></div>
+<textarea id="out" readonly aria-label="Exported config" spellcheck="false"></textarea>
+</div>
+</div>
+</section>
+
+<footer class="wrap">
+<style>
+.ft{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<div class="ft"><span>OnePalette. MIT license.</span><span>Runs entirely in your browser. Nothing is uploaded.</span></div>
+</footer>
+
+<script>
+var K=["bg","panel","fg","muted","accent","red","green","yellow","purple","cyan"];
+var LB={bg:"Background",panel:"Panel",fg:"Text",muted:"Comments",accent:"Accent",red:"Red",green:"Green",yellow:"Yellow",purple:"Purple",cyan:"Cyan"};
+var PR=[
+["Tokyo Night","1a1b26","16161e","c0caf5","565f89","7aa2f7","f7768e","9ece6a","e0af68","bb9af7","7dcfff"],
+["Dracula","282a36","21222c","f8f8f2","6272a4","bd93f9","ff5555","50fa7b","f1fa8c","ff79c6","8be9fd"],
+["Nord","2e3440","272c36","d8dee9","616e88","88c0d0","bf616a","a3be8c","ebcb8b","b48ead","8fbcbb"],
+["One Dark","282c34","21252b","abb2bf","5c6370","61afef","e06c75","98c379","e5c07b","c678dd","56b6c2"],
+["Catppuccin Mocha","1e1e2e","181825","cdd6f4","6c7086","89b4fa","f38ba8","a6e3a1","f9e2af","cba6f7","94e2d5"],
+["Gruvbox Dark","282828","1d2021","ebdbb2","928374","83a598","fb4934","b8bb26","fabd2f","d3869b","8ec07c"],
+["Solarized Dark","002b36","00212b","93a1a1","586e75","268bd2","dc322f","859900","b58900","6c71c4","2aa198"],
+["Monokai","272822","1e1f1c","f8f8f2","75715e","66d9ef","f92672","a6e22e","e6db74","ae81ff","66d9ef"],
+["GitHub Dark","0d1117","010409","c9d1d9","8b949e","58a6ff","ff7b72","3fb950","d29922","bc8cff","39c5cf"],
+["Rose Pine","191724","1f1d2e","e0def4","6e6a86","9ccfd8","eb6f92","31748f","f6c177","c4a7e7","ebbcba"],
+["Night Owl","011627","010e1a","d6deeb","637777","82aaff","ef5350","addb67","ecc48d","c792ea","7fdbca"],
+["Everforest","2d353b","232a2e","d3c6aa","859289","7fbbb3","e67e80","a7c080","dbbc7f","d699b6","83c092"],
+["Kanagawa","1f1f28","16161d","dcd7ba","727169","7e9cd8","e82424","98bb6c","e6c384","957fb8","7fb4ca"],
+["Matrix","000000","050805","b6ffb6","2f6b3f","00ff66","ff3b3b","00ff66","d7ff3a","9d7bff","00e5ff"],
+["GitHub Light","ffffff","f6f8fa","24292f","6e7781","0969da","cf222e","1a7f37","9a6700","8250df","1b7c83"],
+["Solarized Light","fdf6e3","eee8d5","586e75","93a1a1","268bd2","dc322f","859900","b58900","6c71c4","2aa198"]
+];
+function mk(a){var o={name:a[0]};K.forEach(function(k,i){o[k]="#"+a[i+1]});return o}
+var T=PR.map(mk),cur=Object.assign({},T[0]),sel=0,font="JetBrains Mono",fmt="wt",light=false;
+
+function h2r(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function r2h(r){return"#"+r.map(function(x){return Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,"0")}).join("")}
+function mix(a,b,t){var x=h2r(a),y=h2r(b);return r2h(x.map(function(v,i){return v+(y[i]-v)*t}))}
+function lum(h){var c=h2r(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function onC(h){return cr(h,"#ffffff")>=cr(h,"#111111")?"#ffffff":"#111111"}
+function hsl2h(h,s,l){s/=100;l/=100;var k=function(n){return(n+h/30)%12},a=s*Math.min(l,1-l),f=function(n){return l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))};return r2h([f(0)*255,f(8)*255,f(4)*255])}
+function h2hsl(hx){var r=h2r(hx).map(function(v){return v/255}),mx=Math.max.apply(0,r),mn=Math.min.apply(0,r),l=(mx+mn)/2,d=mx-mn,h=0,s=0;
+if(d){s=d/(1-Math.abs(2*l-1));if(mx===r[0])h=60*(((r[1]-r[2])/d)%6);else if(mx===r[1])h=60*((r[2]-r[0])/d+2);else h=60*((r[0]-r[1])/d+4)}return[(h+360)%360,s*100,l*100]}
+function isL(t){return lum(t.bg)>.4}
+function fstack(){return "'"+font+"',Consolas,Menlo,monospace"}
+function ansi(t){var lt=isL(t),to=lt?"#000000":"#ffffff";return{n:[lt?mix(t.fg,t.bg,.1):mix(t.bg,t.fg,.18),t.red,t.green,t.yellow,t.accent,t.purple,t.cyan,lt?t.muted:t.fg],
+b:[t.muted,mix(t.red,to,.2),mix(t.green,to,.2),mix(t.yellow,to,.2),mix(t.accent,to,.2),mix(t.purple,to,.2),mix(t.cyan,to,.2),lt?t.fg:"#ffffff"]}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function gen(seed,lt){var hs=h2hsl(seed),h=hs[0],s=Math.max(45,Math.min(85,hs[1]));
+var t={name:"My Theme",bg:lt?hsl2h(h,22,97):hsl2h(h,24,9),panel:lt?hsl2h(h,18,92):hsl2h(h,24,6.5),fg:lt?hsl2h(h,22,16):hsl2h(h,22,87),muted:lt?hsl2h(h,10,44):hsl2h(h,12,54),accent:lt?hsl2h(h,s,40):hsl2h(h,s,66)};
+[["red",355],["green",140],["yellow",42],["purple",275],["cyan",188]].forEach(function(p){t[p[0]]=hsl2h(p[1]*.82+h*.18,lt?72:74,lt?38:70)});return t}
+
+function wrapC(c,s){return '<span style="color:'+c+'">'+s+'</span>'}
+function win(t){var m=t.muted,a=t.accent,sb=mix(t.panel,t.bg,.4),hl=mix(t.bg,t.fg,.07),ln=function(i,c){return '<span class="ln" style="color:'+(c||m)+'">'+i+'</span>'};
+return '<div class="wbar" style="background:'+t.panel+';color:'+m+'"><span class="lights"><i style="background:'+t.red+'"></i><i style="background:'+t.yellow+'"></i><i style="background:'+t.green+'"></i></span><span class="wt" style="background:'+t.bg+';color:'+t.fg+'">~/projects/shop</span><span>zsh</span></div>'
++'<div class="term" style="background:'+t.bg+';color:'+t.fg+'">'
++wrapC(a,"dev")+wrapC(m,"@")+wrapC(t.cyan,"laptop")+" ~/projects/shop"+wrapC(t.purple," (main)")+"\n"
++wrapC(a,"❯")+" npm run build\n"+wrapC(t.green,"✔ compiled in 1.2s")+"\n"+wrapC(t.yellow,"⚠ 2 packages outdated")+"\n"+wrapC(t.red,"✖ test failed: cart.spec.js")+"\n"
++wrapC(a,"❯")+" <span class=\"cur\" style=\"background:"+a+"\"></span></div>"
++'<div class="split" style="background:'+t.bg+';color:'+t.fg+';border-color:'+mix(t.bg,t.fg,.1)+'">'
++'<div class="side" style="background:'+sb+';color:'+m+'">▾ shop<br>&nbsp;&nbsp;▸ src<br>&nbsp;&nbsp;<span style="color:'+t.fg+'">cart.js</span><br>&nbsp;&nbsp;package.json</div>'
++'<div class="edt"><div class="tabs2" style="background:'+t.panel+';color:'+m+'"><span style="background:'+t.bg+';color:'+t.fg+';box-shadow:inset 0 2px 0 '+a+'">cart.js</span><span>package.json</span></div><div style="padding:10px 0">'
++ln(1)+wrapC(m,"// add item to cart")+"\n"
++ln(2)+wrapC(t.purple,"export function")+" "+wrapC(a,"addItem")+"(cart, id) {\n"
++'<span style="display:block;background:'+hl+'">'+ln(3,t.fg)+"  "+wrapC(t.purple,"const")+" qty = "+wrapC(t.yellow,"1")+";</span>"
++ln(4)+"  "+wrapC(t.purple,"return")+" [...cart, { id, qty, tag: "+wrapC(t.green,'"new"')+" }];\n"
++ln(5)+"}</div></div></div>"
++'<div class="sbar" style="background:'+a+';color:'+onC(a)+'"><span>⑂ main</span><span>JavaScript</span></div>'}
+
+var FM=[["wt","Windows Terminal","Settings, Open JSON file, paste inside \"schemes\""],["vscode","VS Code","Open User Settings (JSON), paste inside the outer braces"],["bash","Bash","Add to the end of ~/.bashrc, then: source ~/.bashrc"],["zsh","Zsh","Add to the end of ~/.zshrc, then: source ~/.zshrc"],["alacritty","Alacritty","Paste into ~/.config/alacritty/alacritty.toml"],["kitty","Kitty","Save as ~/.config/kitty/theme.conf, then add: include theme.conf"],["wezterm","WezTerm","Add inside your ~/.wezterm.lua config"],["ghostty","Ghostty","Paste into ~/.config/ghostty/config"],["xres","Xresources","Paste into ~/.Xresources, then: xrdb ~/.Xresources"],["css","CSS variables","Paste into your stylesheet"]];
+var EXT={wt:"json",vscode:"json",bash:"sh",zsh:"zsh",alacritty:"toml",kitty:"conf",wezterm:"lua",ghostty:"conf",xres:"Xresources",css:"css"};
+var AN=["black","red","green","yellow","blue","purple","cyan","white"];
+function slug(){return (cur.name||"theme").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"theme"}
+function qs(s){return String(s).replace(/["\\]/g,"")}
+function exp(f){var t=cur,A=ansi(t),nm=qs(t.name||"My Theme"),sel=mix(t.bg,t.accent,.3),o=[];
+if(f==="wt"){o.push("{",'  "name": "'+nm+'",','  "background": "'+t.bg+'",','  "foreground": "'+t.fg+'",','  "cursorColor": "'+t.accent+'",','  "selectionBackground": "'+sel+'",');
+AN.forEach(function(x,i){o.push('  "'+x+'": "'+A.n[i]+'",')});AN.forEach(function(x,i){o.push('  "bright'+x[0].toUpperCase()+x.slice(1)+'": "'+A.b[i]+'"'+(i<7?",":""))});o.push("}");return o.join("\n")}
+if(f==="vscode"){var p=[["editor.background",t.bg],["editor.foreground",t.fg],["sideBar.background",mix(t.panel,t.bg,.4)],["activityBar.background",t.panel],["activityBar.activeBorder",t.accent],["titleBar.activeBackground",t.panel],["statusBar.background",t.accent],["statusBar.foreground",onC(t.accent)],["tab.activeBackground",t.bg],["tab.activeBorderTop",t.accent],["tab.inactiveBackground",t.panel],["panel.background",t.bg],["terminal.background",t.bg],["terminal.foreground",t.fg],["focusBorder",t.accent],["button.background",t.accent],["button.foreground",onC(t.accent)],["editorCursor.foreground",t.accent],["editor.selectionBackground",sel],["editor.lineHighlightBackground",mix(t.bg,t.fg,.07)],["editorLineNumber.foreground",t.muted]];
+AN.forEach(function(x,i){var c=x==="purple"?"Magenta":x[0].toUpperCase()+x.slice(1);p.push(["terminal.ansi"+c,A.n[i]]);p.push(["terminal.ansiBright"+c,A.b[i]])});
+return '"editor.fontFamily": "\''+font+'\', Consolas, monospace",\n"editor.fontLigatures": true,\n"workbench.colorCustomizations": {\n'+p.map(function(x){return '  "'+x[0]+'": "'+x[1]+'"'}).join(",\n")+'\n},\n"editor.tokenColorCustomizations": {\n  "comments": "'+t.muted+'",\n  "strings": "'+t.green+'",\n  "keywords": "'+t.purple+'",\n  "functions": "'+t.accent+'",\n  "numbers": "'+t.yellow+'",\n  "types": "'+t.cyan+'"\n}'}
+if(f==="bash"){var c=function(h){return "\\[\\e[38;2;"+h2r(h).join(";")+"m\\]"},r="\\[\\e[0m\\]";
+return "# "+nm+" prompt, made with OnePalette\n__op_git() { git branch 2>/dev/null | sed -n 's/^\\* \\(.*\\)/ (\\1)/p'; }\nPS1='"+c(t.accent)+"\\u"+r+c(t.muted)+"@"+r+c(t.cyan)+"\\h"+r+" "+c(t.fg)+"\\w"+r+c(t.purple)+"$(__op_git)"+r+"\\n"+c(t.accent)+"❯"+r+" '"}
+if(f==="zsh")return "# "+nm+" prompt, made with OnePalette\nautoload -Uz vcs_info\nprecmd() { vcs_info }\nzstyle ':vcs_info:git:*' formats ' (%b)'\nsetopt PROMPT_SUBST\nPROMPT='%F{"+t.accent+"}%n%f%F{"+t.muted+"}@%f%F{"+t.cyan+"}%m%f %F{"+t.fg+"}%~%f%F{"+t.purple+"}${vcs_info_msg_0_}%f\n%F{"+t.accent+"}❯%f '";
+if(f==="alacritty"){o.push("# "+nm+", made with OnePalette","[colors.primary]",'background = "'+t.bg+'"','foreground = "'+t.fg+'"',"","[colors.cursor]",'cursor = "'+t.accent+'"','text = "'+t.bg+'"',"","[colors.selection]",'background = "'+sel+'"','text = "'+t.fg+'"',"","[colors.normal]");
+AN.forEach(function(x,i){o.push((x==="purple"?"magenta":x)+' = "'+A.n[i]+'"')});o.push("","[colors.bright]");AN.forEach(function(x,i){o.push((x==="purple"?"magenta":x)+' = "'+A.b[i]+'"')});return o.join("\n")}
+if(f==="kitty"){o.push("# "+nm+", made with OnePalette","background "+t.bg,"foreground "+t.fg,"cursor "+t.accent,"selection_background "+sel,"selection_foreground "+t.fg,"active_tab_background "+t.accent,"active_tab_foreground "+onC(t.accent),"inactive_tab_background "+t.panel,"inactive_tab_foreground "+t.muted);A.n.concat(A.b).forEach(function(c,i){o.push("color"+i+" "+c)});return o.join("\n")}
+if(f==="wezterm"){var q=function(a){return "{ "+a.map(function(c){return '"'+c+'"'}).join(", ")+" }"};
+return "-- "+nm+", made with OnePalette\nconfig.colors = {\n  foreground = \""+t.fg+"\",\n  background = \""+t.bg+"\",\n  cursor_bg = \""+t.accent+"\",\n  cursor_border = \""+t.accent+"\",\n  cursor_fg = \""+t.bg+"\",\n  selection_bg = \""+sel+"\",\n  selection_fg = \""+t.fg+"\",\n  ansi = "+q(A.n)+",\n  brights = "+q(A.b)+",\n}\nconfig.font = wezterm.font(\""+font+"\")"}
+if(f==="ghostty"){o.push("# "+nm+", made with OnePalette","background = "+t.bg.slice(1),"foreground = "+t.fg.slice(1),"cursor-color = "+t.accent.slice(1),"selection-background = "+sel.slice(1));A.n.concat(A.b).forEach(function(c,i){o.push("palette = "+i+"="+c)});o.push('font-family = "'+font+'"');return o.join("\n")}
+if(f==="xres"){o.push("! "+nm+", made with OnePalette","*.background: "+t.bg,"*.foreground: "+t.fg,"*.cursorColor: "+t.accent);A.n.concat(A.b).forEach(function(c,i){o.push("*.color"+i+": "+c)});return o.join("\n")}
+return "/* "+nm+", made with OnePalette */\n:root {\n"+K.map(function(k){return "  --"+k+": "+t[k]+";"}).join("\n")+"\n  --font-mono: '"+font+"', Consolas, monospace;\n}"}
+
+function q(id){return document.getElementById(id)}
+function chrome(){var t=cur,s=document.documentElement.style,lt=isL(t);
+s.setProperty("--bg",t.bg);s.setProperty("--panel",t.panel);s.setProperty("--fg",t.fg);s.setProperty("--ac",t.accent);s.setProperty("--on",onC(t.accent));
+s.setProperty("--sub",mix(t.fg,t.bg,lt?.38:.33));s.setProperty("--line",mix(t.bg,t.fg,lt?.14:.13));s.setProperty("--raise",mix(t.bg,t.fg,lt?.06:.06));s.setProperty("--fmono",fstack());
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg;
+var b=q("bars").children;[t.accent,t.purple,t.green,t.red].forEach(function(c,i){b[i].style.background=c})}
+function render(){chrome();
+q("win").innerHTML=win(cur);var A=ansi(cur);q("pvA").innerHTML=A.n.concat(A.b).map(function(c){return '<span style="background:'+c+'" title="'+c+'"></span>'}).join("");
+q("tn").textContent=cur.name||"";
+q("ed").querySelectorAll(".ci").forEach(function(r){var k=r.dataset.k;r.querySelector("input[type=color]").value=cur[k];var hx=r.querySelector(".hx");if(document.activeElement!==hx){hx.value=cur[k];hx.classList.remove("bad")}});
+var rows=[],pass=0,tot=0;K.forEach(function(k){if(k==="bg"||k==="panel")return;var v=cr(cur[k],cur.bg),need=k==="muted"?3:4.5;tot++;var ok=v>=need;if(ok)pass++;
+rows.push('<div class="cr"><span>'+LB[k]+'</span><span class="tr"><span class="fl" style="width:'+Math.min(100,v/12*100).toFixed(1)+'%;background:'+cur[k]+'"></span><span class="mk" style="left:'+(need/12*100).toFixed(1)+'%"></span></span><span class="v'+(ok?'':' w')+'">'+v.toFixed(1)+'</span></div>')});
+q("ctb").innerHTML=rows.join("");q("scr").textContent=pass+" of "+tot;
+q("scrt").textContent=pass===tot?"colors are easy to read":"readable, "+(tot-pass)+" need"+(tot-pass>1?"":"s")+" a fix";
+q("out").value=exp(fmt);if(document.activeElement!==q("tname"))q("tname").value=cur.name}
+function setSel(i){sel=i;q("gal").querySelectorAll(".sw").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.i===sel)})}
+function buildGal(){q("gal").innerHTML=T.map(function(t,i){return '<button class="sw" data-i="'+i+'" aria-pressed="false"><span class="chip" style="background:'+t.bg+';color:'+t.fg+'"><span style="color:'+t.accent+'">❯</span> <span style="color:'+t.green+'">ok</span> <span style="color:'+t.red+'">err</span><br><span style="color:'+t.purple+'">fn</span> <span style="color:'+t.yellow+'">42</span> <span style="color:'+t.muted+'">//</span></span><span class="nm">'+esc(t.name)+'</span></button>'}).join("");
+q("gal").querySelectorAll(".sw").forEach(function(b){b.onclick=function(){cur=Object.assign({},T[+b.dataset.i]);setSel(+b.dataset.i);render()}})}
+function buildEd(){q("ed").innerHTML=K.map(function(k){return '<div class="ci" data-k="'+k+'"><input type="color" aria-label="'+LB[k]+' color"><span class="lb">'+LB[k]+'</span><input class="hx" aria-label="'+LB[k]+' hex code" maxlength="7" spellcheck="false"></div>'}).join("");
+q("ed").querySelectorAll(".ci").forEach(function(r){var k=r.dataset.k,cp=r.querySelector("input[type=color]"),hx=r.querySelector(".hx");
+cp.oninput=function(){cur[k]=cp.value;setSel(-1);q("hexerr").textContent="";render()};
+hx.oninput=function(){var v=hx.value.trim();if(v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){hx.classList.remove("bad");q("hexerr").textContent="";cur[k]=v.toLowerCase();setSel(-1);render()}else{hx.classList.add("bad");q("hexerr").textContent="Use a 6-digit hex code, like #1a1b26."}};
+hx.onblur=function(){hx.value=cur[k];hx.classList.remove("bad");q("hexerr").textContent=""}})}
+function buildTabs(){q("tabs").innerHTML=FM.map(function(f){return '<button role="tab" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+q("tabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){fmt=b.dataset.f;markTab();q("out").value=exp(fmt)}});markTab()}
+function markTab(){q("tabs").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.f===fmt)});FM.forEach(function(f){if(f[0]===fmt)q("where").textContent=f[2]})}
+function flash(b,txt){var o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=txt;setTimeout(function(){b.textContent=o},1800)}
+function fix(){var lt=isL(cur),ch=0;K.forEach(function(k){if(k==="bg"||k==="panel")return;var need=k==="muted"?3:4.5,c=cur[k],n=0;while(cr(c,cur.bg)<need&&n<40){c=mix(c,lt?"#000000":"#ffffff",.06);n++}if(c!==cur[k]){cur[k]=c;ch++}});
+if(ch)setSel(-1);render();flash(q("fix"),ch?"Fixed "+ch+" color"+(ch>1?"s":""):"Nothing to fix")}
+q("cp").onclick=function(){var b=q("cp");try{navigator.clipboard.writeText(q("out").value).then(function(){flash(b,"Copied")},function(){q("out").select();flash(b,"Press Ctrl+C")})}catch(e){q("out").select();flash(b,"Press Ctrl+C")}};
+q("dl").onclick=function(){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([q("out").value],{type:"text/plain"}));a.download=fmt==="xres"?".Xresources":slug()+"."+EXT[fmt];document.body.appendChild(a);a.click();a.remove();flash(q("dl"),"Downloaded")}catch(e){flash(q("dl"),"Use Copy instead")}};
+function setMode(l){light=l;q("mDark").setAttribute("aria-pressed",!l);q("mLight").setAttribute("aria-pressed",l)}
+q("mDark").onclick=function(){setMode(false)};q("mLight").onclick=function(){setMode(true)};
+q("gobtn").onclick=function(){cur=gen(q("seed").value,light);setSel(-1);render()};
+q("rnd").onclick=function(){var h=Math.floor(Math.random()*360);cur=gen(hsl2h(h,70,55),Math.random()<.2);cur.name="Random "+h;setSel(-1);render()};
+q("fix").onclick=fix;
+q("font").onchange=function(e){font=e.target.value;render()};
+q("tname").oninput=function(e){cur.name=e.target.value;q("out").value=exp(fmt);q("tn").textContent=cur.name};
+buildGal();buildEd();buildTabs();setSel(0);render();
+</script>
+</body>
+</html>
